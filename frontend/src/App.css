@@ -1,0 +1,225 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* ── CSS Variables ── */
+:root {
+  --bg: #f5f2ee;
+  --surface: #ffffff;
+  --ink: #1a1814;
+  --muted: #7a756d;
+  --accent: #c8902a;
+  --accent-light: #f0e4cc;
+  --border: #ddd8d0;
+  --rule: #c8902a;
+  --shadow: 0 4px 32px rgba(0, 0, 0, 0.08);
+}
+
+/* ── Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  font-family: 'DM Sans', sans-serif;
+  color: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 48px 16px;
+}
+
+/* ── CV Card ── */
+.cv {
+  background: var(--surface);
+  width: 100%;
+  max-width: 820px;
+  box-shadow: var(--shadow);
+  border-top: 5px solid var(--accent);
+  animation: fadeUp 0.6s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Header ── */
+.header {
+  padding: 52px 60px 40px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.header::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 60px;
+  width: 80px;
+  height: 3px;
+  background: var(--accent);
+}
+
+.header h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--ink);
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+.header p {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ── Body Layout ── */
+.cv > section {
+  padding: 36px 60px;
+  border-bottom: 1px solid var(--border);
+  animation: fadeUp 0.6s ease both;
+}
+
+.cv > section:last-child {
+  border-bottom: none;
+}
+
+/* Staggered section entrance */
+.cv > section:nth-child(2) { animation-delay: 0.08s; }
+.cv > section:nth-child(3) { animation-delay: 0.14s; }
+.cv > section:nth-child(4) { animation-delay: 0.20s; }
+.cv > section:nth-child(5) { animation-delay: 0.26s; }
+.cv > section:nth-child(6) { animation-delay: 0.32s; }
+.cv > section:nth-child(7) { animation-delay: 0.38s; }
+
+/* ── Section Heading ── */
+.cv section h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cv section h2::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── About ── */
+.cv section p {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: #3d3930;
+  font-weight: 300;
+}
+
+/* ── Skills ── */
+.cv section ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cv section ul li {
+  background: var(--accent-light);
+  color: #7a5a10;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 5px 16px;
+  border-radius: 2px;
+  letter-spacing: 0.03em;
+  border: 1px solid #e8d3a8;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+  cursor: default;
+}
+
+.cv section ul li:hover {
+  background: var(--accent);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* ── Projects — styled as numbered list ── */
+.cv section:nth-of-type(4) ul {
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cv section:nth-of-type(4) ul li {
+  background: none;
+  border: none;
+  color: #3d3930;
+  font-size: 0.93rem;
+  font-weight: 400;
+  padding: 0 0 0 24px;
+  position: relative;
+  border-radius: 0;
+  letter-spacing: 0;
+  cursor: default;
+}
+
+.cv section:nth-of-type(4) ul li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-size: 0.8rem;
+  top: 2px;
+}
+
+.cv section:nth-of-type(4) ul li:hover {
+  background: none;
+  color: var(--ink);
+  transform: translateX(4px);
+  transition: transform 0.2s;
+}
+
+/* ── YouTube ── */
+.cv section:nth-of-type(5) p + p {
+  margin-top: 6px;
+}
+
+/* ── Contact ── */
+.cv section:last-of-type p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.cv section:last-of-type p::before {
+  content: '—';
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .header,
+  .cv > section {
+    padding: 32px 28px;
+  }
+
+  .header::after {
+    left: 28px;
+  }
+}
