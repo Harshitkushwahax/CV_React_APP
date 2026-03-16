@@ -49,7 +49,9 @@ const App = () => {
 
       <section>
         <h2>Contact</h2>
-        <p><Email:target>harshitstudyks.1@gmail.com</Email:target>   </p>
+       <p>
+  Email: <a href="mailto:harshitstudyks.1@gmail.com">harshitstudyks.1@gmail.com</a>
+</p>
         <p>GitHub: <a href="https://github.com/Harshitkushwahax" target="_blank" rel="noopener noreferrer">Harshitkushwahax</a></p>
         <p>LinkedIn: <a href="https://www.linkedin.com/in/harshit-kumar-kushwaha-1a307b329?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer">HarshitKumarKushwaha</a></p>
       </section>
